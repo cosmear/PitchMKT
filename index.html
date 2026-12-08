@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FOOTAGE — Pitch de reposicionamiento</title>
-  <meta name="description" content="FOOTAGE: “Lo que la cámara no muestra” — Plan de Rescate y Reposicionamiento Comercial.">
+  <title>FOOTAGE — Examen final</title>
+  <meta name="description" content="FOOTAGE: “Lo que la cámara no muestra”. Briefing de marketing para el relanzamiento en Steam (examen final, UADE).">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/loopsmith/type.css">
@@ -27,24 +27,31 @@
       <div class="hud-top">
         <span class="hud-brand">Footage</span>
         <span class="hud-rec"><i></i>REC</span>
-        <span class="hud-chapter" aria-live="polite"><b class="hud-n">01</b> / 08 — <span class="hud-label">Introducción</span></span>
+        <span class="hud-chapter" aria-live="polite"><b class="hud-n">01</b> / 08 — <span class="hud-label">Oportunidad</span> <span class="hud-who">Federico Degraf</span></span>
       </div>
       <nav class="hud-bottom" aria-label="Capítulos">
         <ol class="hud-chapters">
-          <li><button type="button" aria-label="Capítulo 1: Introducción">01</button></li>
-          <li><button type="button" aria-label="Capítulo 2: El problema">02</button></li>
-          <li><button type="button" aria-label="Capítulo 3: Misión y visión">03</button></li>
-          <li><button type="button" aria-label="Capítulo 4: Mercado">04</button></li>
-          <li><button type="button" aria-label="Capítulo 5: Cintas Recuperadas">05</button></li>
-          <li><button type="button" aria-label="Capítulo 6: Funnel 5A">06</button></li>
-          <li><button type="button" aria-label="Capítulo 7: Viabilidad">07</button></li>
-          <li><button type="button" aria-label="Capítulo 8: Plan 30 días">08</button></li>
+          <li><button type="button" aria-label="Diapositiva 1: Oportunidad">01</button></li>
+          <li><button type="button" aria-label="Diapositiva 2: Monetización y ROI">02</button></li>
+          <li><button type="button" aria-label="Diapositiva 3: LTV y escenarios">03</button></li>
+          <li><button type="button" aria-label="Diapositiva 4: Gamificación">04</button></li>
+          <li><button type="button" aria-label="Diapositiva 5: Funnel 5A">05</button></li>
+          <li><button type="button" aria-label="Diapositiva 6: SEO y plaza">06</button></li>
+          <li><button type="button" aria-label="Diapositiva 7: Storytelling">07</button></li>
+          <li><button type="button" aria-label="Diapositiva 8: Comunidad y cierre">08</button></li>
         </ol>
         <div class="hud-steps" role="status"></div>
-        <span class="hud-hint">← → · espacio · rueda</span>
+        <span class="hud-hint">← → · espacio · rueda · R respaldo</span>
+        <button type="button" class="hud-backup" aria-expanded="false">Respaldo · R</button>
         <button type="button" class="hud-fs">Pantalla completa · F</button>
       </nav>
     </div>
+
+    <aside class="backup" hidden aria-label="Información de respaldo">
+      <header><p class="mono">Respaldo · fórmulas, fuentes y preguntas</p><button type="button" class="backup__close" aria-label="Cerrar respaldo">Cerrar · Esc</button></header>
+      <h2 class="backup__title"></h2>
+      <div class="backup__body"></div>
+    </aside>
 
     <div class="boot" data-ls-loader-root>
       <div class="ls-loader" data-ls-loader hidden aria-hidden="true">

@@ -3,15 +3,16 @@
 // pausado que se reproduce al avanzar y se invierte al retroceder. Entre capítulos:
 // salida del contenido → el hilo completa su tramo → la cinta se desplaza → entrada.
 import { CHAPTERS } from "./content.js";
+import { BACKUP } from "./backup.js";
 import { createThread } from "./thread.js";
-import c1 from "./chapters/01-intro.js";
-import c2 from "./chapters/02-problem.js";
-import c3 from "./chapters/03-positioning.js";
-import c4 from "./chapters/04-market.js";
-import c5 from "./chapters/05-campaign.js";
-import c6 from "./chapters/06-funnel.js";
-import c7 from "./chapters/07-finance.js";
-import c8 from "./chapters/08-plan.js";
+import c1 from "./chapters/01-opportunity.js";
+import c2 from "./chapters/02-monetization.js";
+import c3 from "./chapters/03-scenarios.js";
+import c4 from "./chapters/04-gamification.js";
+import c5 from "./chapters/05-funnel.js";
+import c6 from "./chapters/06-seo.js";
+import c7 from "./chapters/07-persona.js";
+import c8 from "./chapters/08-community.js";
 
 const { gsap, ScrollTrigger, LoopSmithMotion: LSM } = window;
 gsap.registerPlugin(ScrollTrigger);
@@ -176,7 +177,7 @@ function go(target, land) {
 
 // ---------- HUD ----------
 const hud = {
-  n: $(".hud-n"), label: $(".hud-label"), steps: $(".hud-steps"), hint: $(".hud-hint"),
+  n: $(".hud-n"), label: $(".hud-label"), who: $(".hud-who"), steps: $(".hud-steps"), hint: $(".hud-hint"),
   buttons: [...document.querySelectorAll(".hud-chapters button")],
 };
 
@@ -186,6 +187,7 @@ function hudChapter(i) {
     onComplete() {
       hud.n.textContent = CHAPTERS[i].n;
       hud.label.textContent = CHAPTERS[i].label;
+      hud.who.textContent = CHAPTERS[i].speaker;
       gsap.fromTo(hud.label, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.35 });
     },
   });
@@ -194,6 +196,23 @@ function hudChapter(i) {
     else b.removeAttribute("aria-current");
     b.classList.toggle("is-done", k < i);
   });
+  renderBackup(i);
+}
+
+// ---------- Respaldo: fórmulas, fuentes y preguntas del docente (tecla R) ----------
+const drawer = $(".backup");
+function renderBackup(i) {
+  const b = BACKUP[i];
+  drawer.querySelector(".backup__title").textContent = `${CHAPTERS[i].n} · ${CHAPTERS[i].label} · ${CHAPTERS[i].speaker}`;
+  drawer.querySelector(".backup__body").innerHTML =
+    b.notes.map(([k, v]) => `<section><h4>${k}</h4><p>${v}</p></section>`).join("") +
+    `<h3>Preguntas posibles</h3>` + b.qa.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("");
+}
+function toggleBackup(force) {
+  const open = force ?? drawer.hidden;
+  drawer.hidden = !open;
+  $(".hud-backup").setAttribute("aria-expanded", String(open));
+  if (open) drawer.querySelector(".backup__close").focus();
 }
 
 function emit() {
@@ -218,6 +237,10 @@ function toggleFullscreen() {
 addEventListener("keydown", (e) => {
   if (e.altKey || e.ctrlKey || e.metaKey) return;
   const k = e.key;
+  if (k === "r" || k === "R") { toggleBackup(); return; }
+  if (k === "Escape" && !drawer.hidden) { toggleBackup(false); return; }
+  // Con el respaldo abierto o un control del simulador enfocado, las teclas son del control, no de la navegación.
+  if (!drawer.hidden || e.target.closest?.("input, select, textarea, details")) return;
   const fwd = ["ArrowRight", "ArrowDown", "PageDown"].includes(k) || (k === " " && !e.shiftKey);
   const back = ["ArrowLeft", "ArrowUp", "PageUp"].includes(k) || (k === " " && e.shiftKey);
   if (fwd || back) {
@@ -239,12 +262,14 @@ const gesture = (fn) => {
   if (fresh) { hideHint(); fn(true); }
 };
 ScrollTrigger.observe({
-  target: window, type: "wheel,touch", wheelSpeed: -1, tolerance: 12, preventDefault: true,
-  onUp: () => gesture(next), onDown: () => gesture(prev),
+  target: window, type: "wheel,touch", wheelSpeed: -1, tolerance: 12, preventDefault: true, ignore: ".backup",
+  onUp: () => drawer.hidden && gesture(next), onDown: () => drawer.hidden && gesture(prev),
 });
 
 hud.buttons.forEach((b, i) => b.addEventListener("click", () => { jumpTo(i); b.blur(); }));
 $(".hud-fs").addEventListener("click", (e) => { toggleFullscreen(); e.currentTarget.blur(); });
+$(".hud-backup").addEventListener("click", (e) => { toggleBackup(); e.currentTarget.blur(); });
+drawer.querySelector(".backup__close").addEventListener("click", () => toggleBackup(false));
 
 // ---------- Arranque ----------
 const m = /^#(\d)(?:\.(\d+))?$/.exec(location.hash);
