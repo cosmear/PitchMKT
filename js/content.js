@@ -55,7 +55,7 @@ export const OPPORTUNITY = {
 export const MONETIZATION = {
   title: "Precio, presupuesto y retorno",
   hook: "El precio se define por lo que cuesta cada wishlist.",
-  model: "Premium de pago único · 9,99 USD + DLC opcional de 2,99 USD · sin compras dentro del juego ni publicidad",
+  model: "Pago único · 9,99 USD + DLC opcional de 2,99 USD · sin compras dentro del juego ni publicidad",
   // Tabla de precios de la sección 4B.
   wishlistValue: {
     label: "Valor de una wishlist frente al límite de CPW",
@@ -189,9 +189,9 @@ export const PERSONA = {
   barriers: { label: "Barreras de compra", items: ["Juegos sin reseñas", "No poder probar antes de pagar"], answer: "La demo y un precio menor a 10 USD atacan las dos." },
   journey: [
     { a: "Aware", text: "Ve gameplays de terror, clips de TikTok e hilos de Reddit" },
-    { a: "Appeal", text: "Lo que le llama la atención lo busca en Google" },
-    { a: "Ask", text: "En Next Fest descarga la demo y la prueba gratis" },
-    { a: "Act", text: "Lo agrega a la wishlist y compra con el correo de Steam del lanzamiento" },
+    { a: "Appeal", text: "Le atrapa la atmósfera y la premisa del juego" },
+    { a: "Ask", text: "Lo busca en Google y revisa su página de Steam" },
+    { a: "Act", text: "Prueba la demo en el Next Fest, lo suma a la wishlist y lo compra en el lanzamiento" },
     { a: "Advocate", text: "Deja una reseña y comparte su teoría del final abierto" },
   ],
   promise: {

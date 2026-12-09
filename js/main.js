@@ -101,6 +101,9 @@ function unmount(i) {
   cleanup?.();
   cleanup = null;
   ctx?.revert();
+  // Un set() creado antes que un from() sobre el mismo elemento revierte al estado oculto del from():
+  // se limpian los estilos animados para que el capítulo vuelva a montarse desde cero.
+  gsap.set([els[i], ...els[i].querySelectorAll("*")], { clearProps: "opacity,visibility,transform,translate,rotate,scale" });
   ctx = null;
   tls = [];
   running = [];

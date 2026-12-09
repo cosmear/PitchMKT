@@ -32,7 +32,7 @@ Ocho diapositivas, unos 2 minutos cada una. Cada integrante cierra con una frase
 
 ### 02 · Precio, presupuesto y retorno (2 estados)
 
-1. **Precio.** Premium de pago único: 9,99 USD + DLC de 2,99 USD, sin microtransacciones. El argumento: a 1,99 USD cada wishlist vale 0,63 USD y no cubre la pauta; a 9,99 USD vale 3,15 USD, un 57% por encima del límite de 2 USD. *La línea horizontal es el límite de CPW.* El benchmark de precios está en el respaldo.
+1. **Precio.** Pago único: 9,99 USD + DLC de 2,99 USD, sin microtransacciones. El argumento: a 1,99 USD cada wishlist vale 0,63 USD y no cubre la pauta; a 9,99 USD vale 3,15 USD, un 57% por encima del límite de 2 USD. *La línea horizontal es el límite de CPW.* El benchmark de precios está en el respaldo.
 2. **Presupuesto y ROI.** 100.000 USD por etapas de Kotler; los 29.000 USD de lanzamiento y crecimiento dependen del punto de control de Next Fest. Abajo, el resultado: ROI +46% en el escenario base (proyección), 145.800 USD de ingreso neto contra 100.118 a recuperar, CAC 4,94 USD por debajo del LTV de 7,20. Las partidas de cada etapa están en el respaldo.
 
 **Pase a Cosme:** “Esos números salen de un modelo. Cosme muestra qué pasa si los supuestos fallan”.
@@ -85,7 +85,7 @@ Ocho diapositivas, unos 2 minutos cada una. Cada integrante cierra con una frase
 ### 07 · El jugador ideal y la promesa (2 estados)
 
 1. **Ryan.** Necesidad del segmento: terror de PC por menos de 10 USD que se pueda probar antes de comprar. Ryan, 31 años, Austin; compra indies de terror en rebajas. Tiene dos barreras, sin reseñas y sin poder probar, y la demo y el precio atacan las dos.
-2. **Recorrido 5A y promesa.** Contar la historia de Ryan mientras la línea avanza: **Aware** (ve gameplays, clips de TikTok e hilos de Reddit) → **Appeal** (lo que le llama la atención lo busca en Google) → **Ask** (descarga la demo en Next Fest) → **Act** (wishlist y compra con el correo de Steam) → **Advocate** (reseña y teoría del final abierto). Cerrar leyendo la promesa: “Terror psicológico para PC por menos de 10 USD, con demo gratuita”. Lema y narrativa: respaldo.
+2. **Recorrido 5A y promesa.** Contar la historia de Ryan mientras la línea avanza: **Aware** (ve gameplays, clips de TikTok e hilos de Reddit) → **Appeal** (le atrapa la atmósfera y la premisa del juego) → **Ask** (lo busca en Google y revisa su página de Steam) → **Act** (prueba la demo en Next Fest, lo suma a la wishlist y lo compra en el lanzamiento) → **Advocate** (reseña y teoría del final abierto). Cerrar leyendo la promesa: “Terror psicológico para PC por menos de 10 USD, con demo gratuita”. Lema y narrativa: respaldo.
 
 ### 08 · Comunicación, comunidad y cierre (7 pasos)
 
