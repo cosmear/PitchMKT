@@ -1,6 +1,8 @@
 // Información de respaldo por diapositiva (tecla R): fórmulas, fuentes y preguntas del docente.
 // "Derivado del modelo" = calculado con las fórmulas del Excel de escenarios, no figura textual del brief.
 
+import { FUNNEL } from "./content.js";
+
 export const BACKUP = [
   {
     notes: [
@@ -8,6 +10,7 @@ export const BACKUP = [
       ["Fuentes", "ESA Essential Facts 2026, Attest 2026, SteamDB (más de 3.000 juegos de terror en 2025), GameDiscoverCo (EEUU ≈ 21% de las ventas de Steam)."],
       ["Equilibrio sobre el mercado", "13.906 copias = 2,3% de los compradores potenciales; escenario base 20.250 = 3,3%."],
       ["Causa (sección 2A)", "Más de 3.000 juegos de terror en Steam en 2025 (SteamDB); el 40% de los lanzamientos no recuperó los 100 USD de alta y el 47,4% vendió menos de 100 copias."],
+      ["Posicionamiento", "Mercado: Estados Unidos, en inglés. Precio: 9,99 USD, pago único. Conveniencia: demo gratuita en Steam. Lanzamiento: octubre de 2027, Halloween."],
     ],
     qa: [
       ["¿Por qué Estados Unidos y no Latinoamérica?", "El juego está solo en inglés y sin precio regional, y EEUU es el primer mercado de Steam (≈ 21% de las ventas). No se elige por tamaño sino por ingreso por copia: a 9,99 USD una wishlist vale 3,15 USD, más que el CPW realista de 1 a 2 USD."],
@@ -21,6 +24,9 @@ export const BACKUP = [
       ["Economía por unidad", "Ingreso neto por copia: 9,99 × 70% = 6,99 USD (antes de impuestos). Valor de una wishlist: 0,45 copias (15% semana 1 × 3) × 6,99 = 3,15 USD."],
       ["Presupuesto (hoja Presupuesto)", "Introducción 67.000 (con fijos) · lanzamiento 23.000 · crecimiento 6.000 · madurez 4.000 = 100.000. Por tipo: B2C 54.000, B2B 35.900, fijo 6.100, reserva 4.000. Control del Excel: suma por tipo − total = 0."],
       ["Copias para recuperar 100.000 USD según el precio", "1,99 USD: 71.800 · 4,99 USD: 28.600 · 7,99 USD: 17.900 · 9,99 USD: 14.300 (13.900 con DLC)."],
+      ["Benchmark de precio", "The Complex y Fears to Fathom 4,99 · Iron Lung 7,99 · FOOTAGE 9,99 · MADiSON 34,99 · Silent Hill 2 Remake 69,99 USD."],
+      ["Partidas de introducción (67.000)", "Pauta para wishlists 35.000 · creadores en Next Fest 8.000 · tráiler, cápsulas y press kit 7.900 · community manager, Steam Direct y medición 6.100 · agencia de prensa 5.000 · landing 3.000 · DLC 2.000."],
+      ["Partidas posteriores", "Lanzamiento: pauta y retargeting 13.000, creadores 10.000. Crecimiento: pauta en rebajas de invierno 5.000, premios del concurso 1.000. Madurez: reserva de 4.000 para rebajas, bundles y contingencias."],
       ["Descuentos", "15% la semana de lanzamiento; 50% en rebajas desde la etapa de madurez."],
       ["ROI base", "ROI = (ingreso neto − monto a recuperar) ÷ monto. (145.800 − 100.118) ÷ 100.118 = +46%. El monto incluye 118 USD ya gastados en Playday (200.000 ARS ÷ 1.700)."],
     ],
@@ -61,6 +67,7 @@ export const BACKUP = [
       ["Cadena de conversión", "10 M impresiones × CTR 3% = 300.000 visitas × 15% visita → wishlist = 45.000 wishlists × 0,45 = 20.250 copias."],
       ["Supuestos", "15% de las visitas agrega a wishlist (mediana de 8% a 15% en páginas “Próximamente”); 16% de los jugadores de una demo agrega a wishlist (mediana del sector)."],
       ["Origen de las 45.000 wishlists", "Pauta 35.000 USD ÷ CPW 1 = 35.000; creadores 8.000 ÷ 2 = 4.000; Next Fest, prensa y orgánico = 6.000 (supuesto)."],
+      ["Canales y metas por etapa", FUNNEL.stages.map((s) => `${s.a}: ${s.actions} Meta: ${s.meta}.`).join(" ")],
     ],
     qa: [
       ["¿Cuándo cortan un canal?", "Cuando su CPW supera 2 USD, el límite operativo único (el mismo del punto de control de Next Fest). La meta es ≤ 1 USD; lo que da eso se escala."],
@@ -82,6 +89,7 @@ export const BACKUP = [
   {
     notes: [
       ["Segmentación", "Geográfica: EEUU. Demográfica: 25 a 40 años con ingresos propios; terror psicológico como subgénero favorito de los millennials (Blumhouse). Conductual: compra en Steam, en rebajas, menos de 10 USD, prueba demos y descubre por creadores, TikTok y Reddit."],
+      ["Marca", "Lema: “Lo que la cámara no muestra”. Narrativa: el hotel es protagonista y antagonista. Mensaje que debe recordar: “Footage: found footage psychological horror. Free demo on Steam”."],
       ["5W", "Quién: ≈ 617.000 compradores potenciales. Qué: ticket menor a 10 USD. Dónde: descubre en TikTok, YouTube, Reddit y Next Fest; compra en Steam. Cuándo: Next Fest, lanzamiento y rebajas. Por qué: precio, reseñas, demo y recomendación."],
     ],
     qa: [

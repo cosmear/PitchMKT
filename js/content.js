@@ -32,16 +32,7 @@ export const TEAM = [
 // ---------- 01 · Oportunidad ----------
 export const OPPORTUNITY = {
   title: "Oportunidad comercial",
-  hook: "EEUU no se elige por tamaño sino por ingreso por copia.",
-  problem: {
-    label: "Problema · causa · efecto",
-    cols: [
-      { big: "0", cap: "leads", note: "Sin página de Steam, sin fechas de demo ni de lanzamiento y sin wishlists." },
-      { big: "+3.000", cap: "juegos con etiqueta de terror llegaron a Steam en 2025", note: "SteamDB." },
-      { big: "47,4%", cap: "de los lanzamientos de Steam de 2025 vendió menos de 100 copias", note: "El 40% no llegó a recuperar los 100 USD de alta." },
-    ],
-    effect: "Un juego sin marca, sin reseñas y sin presupuesto queda invisible.",
-  },
+  hook: "El terror psicológico found footage con cámaras fijas que se puede probar gratis.",
   // Demanda total del mercado (sección 7F). value en millones de personas.
   market: {
     label: "Demanda total del mercado · Estados Unidos",
@@ -58,35 +49,13 @@ export const OPPORTUNITY = {
       { k: "Escenario base", v: "20.250 copias", pct: "3,3%" },
     ],
   },
-  positioning: {
-    label: "Posicionamiento",
-    statement: "El terror psicológico found footage con cámaras fijas que se puede probar gratis",
-    facts: [
-      { k: "Mercado", v: "Estados Unidos, en inglés" },
-      { k: "Precio", v: "9,99 USD, pago único" },
-      { k: "Conveniencia", v: "Demo gratuita en Steam" },
-      { k: "Lanzamiento", v: "Octubre de 2027, Halloween" },
-    ],
-  },
 };
 
 // ---------- 02 · Monetización ----------
 export const MONETIZATION = {
   title: "Precio, presupuesto y retorno",
   hook: "El precio se define por lo que cuesta cada wishlist.",
-  // Posicionamiento de precio frente al benchmark (USD).
-  prices: [
-    { name: "The Complex · Fears to Fathom", price: 4.99, text: "USD 4,99", top: 380 },
-    { name: "Iron Lung", price: 7.99, text: "USD 7,99", top: 450 },
-    { name: "FOOTAGE", price: 9.99, text: "USD 9,99", top: 540, footage: true },
-    { name: "MADiSON", price: 34.99, text: "USD 34,99", top: 450 },
-    { name: "Silent Hill 2 Remake", price: 69.99, text: "USD 69,99", top: 380, right: true },
-  ],
-  model: [
-    { k: "Pago único", v: "9,99 USD" },
-    { k: "DLC opcional", v: "2,99 USD, banda sonora y artbook" },
-    { k: "Sin microtransacciones", v: "Ni compras dentro del juego ni publicidad" },
-  ],
+  model: "Premium de pago único · 9,99 USD + DLC opcional de 2,99 USD · sin compras dentro del juego ni publicidad",
   // Tabla de precios de la sección 4B.
   wishlistValue: {
     label: "Valor de una wishlist frente al límite de CPW",
@@ -103,23 +72,13 @@ export const MONETIZATION = {
     label: "Presupuesto por etapas (Kotler) · USD 100.000",
     stages: [
       {
-        key: "intro", name: "Introducción", period: "Dic. 2026 a jun. 2027 (con fijos)", value: 67000, text: "67.000", pct: "67%",
-        items: [
-          ["Pauta paga para wishlists (Meta, TikTok, Reddit, YouTube)", "35.000"],
-          ["Creadores de terror que juegan la demo en Next Fest", "8.000"],
-          ["Tráiler profesional, cápsulas de Steam y press kit", "7.900"],
-          ["Community manager part-time (16 meses), Steam Direct y medición", "6.100"],
-          ["Agencia de prensa de EE. UU. especializada en indies", "5.000"],
-          ["Landing page footagegame.com (diseño, dominio, hosting y SEO)", "3.000"],
-          ["Producción del DLC (banda sonora y artbook)", "2.000"],
-        ],
+        key: "intro", name: "Introducción", period: "Dic. 2026 a jun. 2027 (con fijos)", value: 67000, text: "67.000", pct: "67%"
       },
-      { key: "launch", name: "Lanzamiento", period: "Oct. 2027", value: 23000, text: "23.000", pct: "23%", items: [["Pauta de lanzamiento y retargeting", "13.000"], ["Colaboraciones pagas con creadores", "10.000"]] },
-      { key: "growth", name: "Crecimiento", period: "Nov. 2027 a mar. 2028", value: 6000, text: "6.000", pct: "6%", items: [["Pauta durante las rebajas de invierno", "5.000"], ["Premios del concurso de teorías", "1.000"]] },
-      { key: "mature", name: "Madurez", period: "Desde abr. 2028", value: 4000, text: "4.000", pct: "4%", items: [["Reserva para rebajas, bundles con otros indies de terror y contingencias", "4.000"]] },
+      { key: "launch", name: "Lanzamiento", period: "Oct. 2027", value: 23000, text: "23.000", pct: "23%" },
+      { key: "growth", name: "Crecimiento", period: "Nov. 2027 a mar. 2028", value: 6000, text: "6.000", pct: "6%" },
+      { key: "mature", name: "Madurez", period: "Desde abr. 2028", value: 4000, text: "4.000", pct: "4%" },
     ],
     gate: { title: "Punto de control · Next Fest, 21 de junio de 2027", rule: "≥ 20.000 wishlists y CPW promedio ≤ 2 USD", gated: "29.000 USD sujetos al punto de control" },
-    byType: [["B2C", "54.000"], ["B2B", "35.900"], ["Fijo", "6.100"], ["Reserva", "4.000"]],
   },
 };
 
@@ -127,12 +86,6 @@ export const MONETIZATION = {
 export const FINANCE = {
   title: "LTV, escenarios y punto de equilibrio",
   hook: "Con pauta, el proyecto es viable solo si el CPW no supera los 2 USD y se cumple el punto de control del Next Fest.",
-  ltv: [
-    { k: "Precio", v: "9,99 USD" },
-    { k: "Neto por copia (Steam retiene 30%)", v: "6,99 USD", op: "× 70% =" },
-    { k: "10% suma el DLC (2,09 neto)", v: "0,21 USD", op: "+" },
-    { k: "LTV · CAC máximo admisible", v: "7,20 USD", op: "=" },
-  ],
   disclaimer: "Proyecciones del modelo (Excel de escenarios), no resultados reales.",
 };
 
@@ -235,17 +188,15 @@ export const PERSONA = {
   facts: ["Trabaja en soporte técnico y juega en PC entre 8 y 10 horas por semana.", "Compra uno o dos indies por mes en Steam, casi siempre con descuento; rara vez paga más de 10 USD."],
   barriers: { label: "Barreras de compra", items: ["Juegos sin reseñas", "No poder probar antes de pagar"], answer: "La demo y un precio menor a 10 USD atacan las dos." },
   journey: [
-    { a: "Aware", text: "Ve gameplays de youtubers de terror, clips de TikTok e hilos de Reddit" },
-    { a: "Ask", text: "Cuando algo le interesa, lo busca en Google" },
-    { a: "Ask", text: "En Next Fest descarga la demo" },
-    { a: "Act", text: "Agrega a la wishlist los que le gustaron" },
-    { a: "Act", text: "Espera el correo de Steam del lanzamiento o la rebaja" },
+    { a: "Aware", text: "Ve gameplays de terror, clips de TikTok e hilos de Reddit" },
+    { a: "Appeal", text: "Lo que le llama la atención lo busca en Google" },
+    { a: "Ask", text: "En Next Fest descarga la demo y la prueba gratis" },
+    { a: "Act", text: "Lo agrega a la wishlist y compra con el correo de Steam del lanzamiento" },
+    { a: "Advocate", text: "Deja una reseña y comparte su teoría del final abierto" },
   ],
   promise: {
     label: "Promesa de marca",
     text: "Terror psicológico para PC por menos de 10 USD, con demo gratuita.",
-    narrative: "El hotel es protagonista y antagonista.",
-    message: "Footage: found footage psychological horror. Free demo on Steam",
   },
 };
 

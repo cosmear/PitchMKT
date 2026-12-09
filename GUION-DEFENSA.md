@@ -15,30 +15,25 @@ Ocho diapositivas, unos 2 minutos cada una. Cada integrante cierra con una frase
 | Pantalla completa | F (Esc para salir) |
 | Respaldo: fórmulas, fuentes y preguntas | R (Esc para cerrar) |
 
-- Cada diapositiva avanza por pasos. Si se aprieta durante una animación, la animación termina; no se saltea nada.
-- La URL guarda diapositiva y paso (`#3.5`): si se recarga, vuelve al mismo lugar.
+- Cada diapositiva tiene dos estados: entra con su contenido completo y cambia una sola vez. La excepción es la 08, donde las cintas aparecen de a una.
+- Si se aprieta durante una animación, la animación termina; no se saltea nada.
+- La URL guarda diapositiva y paso (`#3.2`): si se recarga, vuelve al mismo lugar.
+- Lo que no está en pantalla (problema, benchmark de precio, partidas del presupuesto, canales por etapa, lema y narrativa) está en el respaldo (R).
 - Con el foco en un control del simulador, las flechas mueven el control y no la presentación.
 
 ---
 
 ## Federico Degraf · Marketing Manager
 
-### 01 · Oportunidad comercial (6 pasos)
+### 01 · Oportunidad comercial (2 estados)
 
-1. **Portada.** Presentar el proyecto: Footage, terror psicológico found footage de NQS. Lema: “Lo que la cámara no muestra”.
-2. **Equipo.** Presentar a los cuatro integrantes con sus roles; cada uno defiende dos diapositivas.
-3. **Problema.** Hoy hay cero leads: sin página de Steam, sin demo y sin wishlists. Más de 3.000 juegos de terror llegaron a Steam en 2025 y casi la mitad de los lanzamientos vendió menos de 100 copias. *El problema no es el juego: es que nadie lo ve.*
-4. **Mercado.** Recorrer el embudo mientras se dibuja: 212,3 M de jugadores en EEUU hasta ≈ 617.000 compradores potenciales. Aclarar que el 10% de terror psicológico o indie es un supuesto del equipo.
-5. **Demanda.** Q ≈ 6,2 M USD. El equilibrio pide el 2,3% de ese mercado y el escenario base, el 3,3%. *EEUU no se elige por tamaño sino por ingreso por copia.*
-6. **Posicionamiento.** Leer la frase: “el terror psicológico found footage con cámaras fijas que se puede probar gratis”. EEUU en inglés, 9,99 USD, demo gratuita y lanzamiento en Halloween.
+1. **Portada y equipo.** Footage, terror psicológico found footage de NQS. Lema: “Lo que la cámara no muestra”. Presentar a los cuatro integrantes; cada uno defiende dos diapositivas.
+2. **Oportunidad.** El subtítulo es el posicionamiento: “el terror psicológico found footage con cámaras fijas que se puede probar gratis”. Recorrer el embudo: 212,3 M de jugadores en EEUU hasta ≈ 617.000 compradores potenciales (el 10% de terror psicológico o indie es un supuesto del equipo). Q ≈ 6,2 M USD; el equilibrio pide el 2,3% y el escenario base, el 3,3%. *EEUU no se elige por tamaño sino por ingreso por copia.* Si preguntan por el problema (cero leads, +3.000 juegos de terror en 2025): respaldo.
 
-### 02 · Precio, presupuesto y retorno (5 pasos)
+### 02 · Precio, presupuesto y retorno (2 estados)
 
-1. **Entrada.** “El precio se define por lo que cuesta cada wishlist”.
-2. **Precio.** Footage a 9,99 USD entre los comparables baratos (4,99 a 7,99 USD) y muy por debajo de MADiSON y Silent Hill 2 Remake. Modelo premium de pago único con DLC de 2,99 USD, sin microtransacciones ni publicidad.
-3. **Valor de la wishlist.** El argumento central del precio: a 1,99 USD cada wishlist vale 0,63 USD y no cubre el costo de pauta; a 9,99 USD vale 3,15 USD, un 57% por encima del límite de 2 USD. *La línea horizontal es el límite de CPW.*
-4. **Presupuesto.** 100.000 USD por etapas de Kotler. El dinero no se gasta de una vez: los 29.000 USD de lanzamiento y crecimiento dependen del punto de control de Next Fest. **Interacción:** hacer clic en una etapa para mostrar sus partidas.
-5. **ROI.** +46% en el escenario base (proyección): 145.800 USD de ingreso neto contra 100.118 USD a recuperar. CAC de 4,94 USD, por debajo del LTV de 7,20 USD.
+1. **Precio.** Premium de pago único: 9,99 USD + DLC de 2,99 USD, sin microtransacciones. El argumento: a 1,99 USD cada wishlist vale 0,63 USD y no cubre la pauta; a 9,99 USD vale 3,15 USD, un 57% por encima del límite de 2 USD. *La línea horizontal es el límite de CPW.* El benchmark de precios está en el respaldo.
+2. **Presupuesto y ROI.** 100.000 USD por etapas de Kotler; los 29.000 USD de lanzamiento y crecimiento dependen del punto de control de Next Fest. Abajo, el resultado: ROI +46% en el escenario base (proyección), 145.800 USD de ingreso neto contra 100.118 a recuperar, CAC 4,94 USD por debajo del LTV de 7,20. Las partidas de cada etapa están en el respaldo.
 
 **Pase a Cosme:** “Esos números salen de un modelo. Cosme muestra qué pasa si los supuestos fallan”.
 
@@ -46,23 +41,19 @@ Ocho diapositivas, unos 2 minutos cada una. Cada integrante cierra con una frase
 
 ## Cosme Argerich · Analista de Datos
 
-### 03 · LTV, escenarios y punto de equilibrio (5 pasos)
+### 03 · LTV, escenarios y punto de equilibrio (2 estados)
 
-1. **Entrada.** Leer la condición de viabilidad: CPW ≤ 2 USD y punto de control cumplido.
-2. **LTV.** 9,99 × 70% = 6,99 USD + 10% de compradores del DLC = 7,20 USD. Es el CAC máximo admisible.
-3. **Equilibrio.** La línea se vuelve la recta de ingresos: 13.906 copias o 30.903 wishlists para recuperar 100.118 USD.
-4. **Escenarios.** Pesimista −41% (pérdida ≈ 40.718 USD), base +46%, optimista +159%. *No escondemos el pesimista.*
-5. **Simulador.** Defender en vivo:
+1. **Gráfico.** Condición de viabilidad: CPW ≤ 2 USD y punto de control cumplido. A la izquierda, LTV 7,20 USD (9,99 × 70% + 10% que suma el DLC), el CAC máximo admisible, y el equilibrio: 13.906 copias o 30.903 wishlists. En el gráfico, los tres escenarios: pesimista −41% (pérdida ≈ 40.718 USD), base +46%, optimista +159%. *No escondemos el pesimista.*
+2. **Simulador.** Defender en vivo:
    - Botones Pesimista / Base / Optimista.
    - Bajar la conversión: con CPW 1 USD el plan aguanta hasta ≈ 10,3% (sensibilidad en el respaldo).
    - Subir el CPW a 2,50 USD: el simulador muestra el **corte**. No se liberan los 29.000 USD y la exposición máxima queda en 67.000 USD.
    - Terminar con “Restablecer base”.
 
-### 04 · Bartle y Octalysis (3 pasos)
+### 04 · Bartle y Octalysis (2 estados)
 
-1. **Entrada.** El juego es White Hat: control y descubrimiento, sin presión.
-2. **Bartle.** Explorador como perfil principal (clips y demo) y Socializador como secundario (Discord y teorías). Achievers y Killers no aplican: no hay puntaje, competencia ni combate.
-3. **Octalysis.** El hilo dibuja el octógono. **Interacción:** clic en CD7 (pauta y CPW), CD6 (demo solo en Next Fest) y CD3 (concurso de teorías → reseñas). *Cada core drive está atado a una acción del planner y a un KPI: la gamificación vende, no decora.* Sin puntajes numéricos, porque el brief no los justifica.
+1. **Bartle.** El juego es White Hat: control y descubrimiento, sin presión. Explorador como perfil principal (clips y demo) y Socializador como secundario (Discord y teorías). Achievers y Killers no aplican: no hay puntaje, competencia ni combate.
+2. **Octalysis.** El hilo dibuja el octógono. **Interacción:** clic en CD7 (pauta y CPW), CD6 (demo solo en Next Fest) y CD3 (concurso de teorías → reseñas). *Cada core drive está atado a una acción del planner y a un KPI: la gamificación vende, no decora.* Sin puntajes numéricos, porque el brief no los justifica.
 
 **Pase a Simón:** “Con este jugador y estos motivadores, Simón muestra cómo se convierte en venta”.
 
@@ -70,24 +61,20 @@ Ocho diapositivas, unos 2 minutos cada una. Cada integrante cierra con una frase
 
 ## Simón Morales Lozano · Growth (Performance y Web)
 
-### 05 · Funnel 5A y adquisición (7 pasos)
+### 05 · Funnel 5A y adquisición (2 estados)
 
-1. **Entrada.** El lead es la wishlist.
-2. **Recorrido de las cinco etapas.** Señalar en cada una la tasa que la une con la siguiente:
+1. **Funnel.** El lead es la wishlist. Las cinco etapas se encienden mientras pasa la línea; señalar la tasa que une cada una con la siguiente:
    - Aware · Appeal: 10 M impresiones.
    - × CTR 3% → Ask: 300.000 visitas a Steam.
    - × 15% de visita a wishlist → Act · lead: 45.000 wishlists.
    - × 0,45 → Act · venta: 20.250 copias.
    - Advocate: 400 reseñas.
-3. **Adquisición.** Pauta de prueba de 5.000 USD, escalado de 30.000 USD solo en canales con CPW ≤ 1 USD y corte del canal que supere 2 USD.
+2. **Adquisición.** Pauta de prueba de 5.000 USD, escalado de 30.000 USD solo en canales con CPW ≤ 1 USD y corte del canal que supere 2 USD. Los canales de cada etapa están en el respaldo.
 
-### 06 · Arquitectura SEO y plaza (5 pasos)
+### 06 · Arquitectura SEO y plaza (2 estados)
 
-1. **Entrada.** Steam es el punto de conversión.
-2. **Búsqueda.** Google → footagegame.com. Long tails de baja dificultad porque es un dominio nuevo con 3.000 USD de web.
-3. **Steam.** Página en inglés con etiquetas y descripción optimizadas: ahí se junta todo (wishlist, demo, compra).
-4. **Canales.** Pauta, redes, creadores y prensa llegan con UTM; Discord retiene. **Interacción:** clic en cada nodo para ver su detalle.
-5. **Plaza.** Página de Steam en febrero de 2027, Next Fest del 14 al 21 de junio (punto de control), lanzamiento en octubre y rebajas. EEUU es ≈ 21% de las ventas de Steam.
+1. **Diagrama.** Steam es el punto de conversión. Google → footagegame.com (long tails de baja dificultad, porque es un dominio nuevo) → Steam, donde se junta todo: wishlist, demo y compra. Pauta, redes, creadores y prensa llegan con UTM; Discord retiene. **Interacción:** clic en cada nodo para ver su detalle (por defecto, las keywords de Google).
+2. **Plaza.** Página de Steam en febrero de 2027, Next Fest del 14 al 21 de junio (punto de control), lanzamiento en octubre y rebajas. EEUU es ≈ 21% de las ventas de Steam.
 
 **Pase a Martin:** “Todo esto llega a una persona concreta: Ryan”.
 
@@ -95,12 +82,10 @@ Ocho diapositivas, unos 2 minutos cada una. Cada integrante cierra con una frase
 
 ## Martin Leandro Rota · Social Media Manager
 
-### 07 · El jugador ideal y la promesa (4 pasos)
+### 07 · El jugador ideal y la promesa (2 estados)
 
-1. **Entrada.** Necesidad del segmento: terror de PC por menos de 10 USD que se pueda probar antes de comprar.
-2. **Ryan.** 31 años, Austin; compra indies de terror en rebajas. Tiene dos barreras, sin reseñas y sin poder probar, y la demo y el precio atacan las dos.
-3. **Recorrido.** Contar la historia de Ryan mientras la línea avanza: clips → Google → demo en Next Fest → wishlist → correo de Steam. Cada parada es una etapa del funnel de Simón.
-4. **Promesa.** “Terror psicológico para PC por menos de 10 USD, con demo gratuita”. Lema y narrativa: el hotel es protagonista y antagonista.
+1. **Ryan.** Necesidad del segmento: terror de PC por menos de 10 USD que se pueda probar antes de comprar. Ryan, 31 años, Austin; compra indies de terror en rebajas. Tiene dos barreras, sin reseñas y sin poder probar, y la demo y el precio atacan las dos.
+2. **Recorrido 5A y promesa.** Contar la historia de Ryan mientras la línea avanza: **Aware** (ve gameplays, clips de TikTok e hilos de Reddit) → **Appeal** (lo que le llama la atención lo busca en Google) → **Ask** (descarga la demo en Next Fest) → **Act** (wishlist y compra con el correo de Steam) → **Advocate** (reseña y teoría del final abierto). Cerrar leyendo la promesa: “Terror psicológico para PC por menos de 10 USD, con demo gratuita”. Lema y narrativa: respaldo.
 
 ### 08 · Comunicación, comunidad y cierre (7 pasos)
 

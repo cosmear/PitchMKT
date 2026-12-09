@@ -12,8 +12,7 @@ const BASE = model(SCENARIOS.base);
 const LTV = BASE.ltv;
 const END = { x: X(C.maxC), y: Y(C.maxC * LTV) };
 
-// LTV: divisoria a y = 740. Gráfico: el hilo sube, baja por el eje de USD y se vuelve la recta de ingresos.
-const base = chain([0, 740], [1760, 740], cubic([1760, 740], [1880, 740], [1860, 420], [1920, 420]));
+// Dos estados: gráfico con LTV, equilibrio y escenarios → simulador. El hilo es la recta de ingresos.
 const chart = chain(
   cubic([0, 740], [80, 740], [30, 352], [110, 352]), [C.x0 - 40, 352],
   cubic([C.x0 - 40, 352], [C.x0 - 10, 352], [C.x0, 356], [C.x0, Y(C.maxU)]), [C.x0, C.y0],
@@ -30,16 +29,19 @@ const LABEL = {
 };
 
 export default {
-  shapes: { base, chart },
+  shapes: { base: chart },
   html: `
     ${header({ n: "03", title: F.title, hook: F.hook })}
 
-    <div class="blk abs c3s-ltv">
-      ${F.ltv.map((t) => `${t.op ? `<span class="c3s-op">${t.op}</span>` : ""}<div class="c3s-term ${t.k.startsWith("LTV") ? "is-ltv" : ""}"><span class="mono">${t.k}</span><b>${t.v}</b></div>`).join("")}
+    <div class="blk abs c3s-be-col">
+      <p class="mono mono--rec">LTV · CAC máximo admisible</p>
+      <p class="c3s-ltvbig">${fmt(LTV, 2)} USD</p>
+      <p class="small">9,99 USD × 70% = 6,99 USD + 10% que suma el DLC (2,09 USD netos)</p>
+      <p class="mono c3s-be-label">Punto de equilibrio</p>
+      <p class="big">${fmt(BASE.beCopies)}</p>
+      <p class="c3s-be-unit">copias para recuperar USD ${fmt(BASE.target)}</p>
+      <p class="small">${fmt(BASE.beWishlists)} wishlists · 2,3% de los compradores potenciales</p>
     </div>
-    <dl class="blk abs c3s-formulas">
-      <div><dt class="mono">Valor de una wishlist</dt><dd>0,45 copias × 6,99 USD = <b>${fmt(BASE.wishlistValue, 2)} USD</b></dd></div>
-    </dl>
 
     <svg class="blk art c3s-chart" viewBox="0 0 1920 1080" aria-hidden="true">
       <g class="c3s-axes">
@@ -71,16 +73,6 @@ export default {
         <b>${s.label} · ${fmt(s.m.copies)} copias</b><span>USD ${fmt(s.m.income)} · ROI ${pct(s.m.roi)}</span>
       </div>`).join("")}
 
-    <div class="blk abs c3s-be-col">
-      <p class="mono mono--rec">Punto de equilibrio</p>
-      <p class="big">${fmt(BASE.beCopies)}</p>
-      <p class="c3s-be-unit">copias para recuperar USD ${fmt(BASE.target)}</p>
-      <dl>
-        <div><dt>Wishlists de equilibrio</dt><dd>${fmt(BASE.beWishlists)}</dd></div>
-        <div><dt>Compradores potenciales</dt><dd>2,3%</dd></div>
-      </dl>
-    </div>
-
     <form class="blk abs c3s-sim-panel" aria-label="Simulador financiero" onsubmit="return false">
       <p class="mono mono--rec">Simulador · fórmulas del Excel de escenarios</p>
       <div class="c3s-scen" role="group" aria-label="Escenario">
@@ -102,36 +94,20 @@ export default {
     </form>
     <p class="blk abs small c3s-disclaimer">${F.disclaimer}</p>`,
   steps: [
-    { name: "ENTER", thread: { p: fracAtX(base, 160), duration: 1 }, build: (tl) => enterHeader(tl) },
     {
-      name: "LTV",
-      thread: { p: fracAtX(base, 1760) },
+      name: "GRAFICO",
+      thread: { p: fracAtX(chart, END.x), duration: 2.4 },
       build(tl) {
-        rise(tl, ".c3s-ltv > *", 0, { stagger: 0.12 });
-        rise(tl, ".c3s-formulas > div", 0.9, { stagger: 0.12 });
-      },
-    },
-    {
-      name: "EQUILIBRIO",
-      // La divisoria se curva y se convierte en la recta de ingreso neto (7,20 USD por copia).
-      thread: { shape: "chart", p: fracAtX(chart, BE.x), duration: 1.6 },
-      build(tl) {
-        sink(tl, [".c3s-ltv", ".c3s-formulas"], 0);
-        tl.from(".c3s-axes", { ...OUT, duration: 0.6 }, 0.45)
-          .from(".c3s-target", { ...OUT, x: -20, duration: 0.6 }, 0.6)
-          .from(".c3s-be line", { scaleY: 0, transformOrigin: "50% 100%", duration: 0.5 }, 1.45)
-          .from(".c3s-be circle", { scale: 0, transformOrigin: "50% 50%", duration: 0.5, ease: "back.out(2.4)" }, 1.55)
-          .from(".c3s-be text", { ...OUT, duration: 0.4 }, 1.6);
-        rise(tl, ".c3s-be-col > *", 0.9, { stagger: 0.1 });
-      },
-    },
-    {
-      name: "ESCENARIOS",
-      thread: { p: fracAtX(chart, END.x) },
-      build(tl) {
-        tl.from(".c3s-pt", { scale: 0, transformOrigin: "50% 50%", duration: 0.5, ease: "back.out(2)", stagger: 0.35 }, 0.3);
-        rise(tl, ".c3s-plabel", 0.5, { stagger: 0.35 });
-        rise(tl, ".c3s-disclaimer", 1.3);
+        enterHeader(tl);
+        rise(tl, ".c3s-be-col > *", 0.5, { stagger: 0.1 });
+        tl.from(".c3s-axes", { ...OUT, duration: 0.6 }, 0.6)
+          .from(".c3s-target", { ...OUT, x: -20, duration: 0.6 }, 0.8)
+          .from(".c3s-be line", { scaleY: 0, transformOrigin: "50% 100%", duration: 0.5 }, 1.4)
+          .from(".c3s-be circle", { scale: 0, transformOrigin: "50% 50%", duration: 0.5, ease: "back.out(2.4)" }, 1.5)
+          .from(".c3s-be text", { ...OUT, duration: 0.4 }, 1.55)
+          .from(".c3s-pt", { scale: 0, transformOrigin: "50% 50%", duration: 0.5, ease: "back.out(2)", stagger: 0.3 }, 1.7);
+        rise(tl, ".c3s-plabel", 1.8, { stagger: 0.3 });
+        rise(tl, ".c3s-disclaimer", 2.4);
       },
     },
     {

@@ -45,36 +45,22 @@ export default {
     <ol class="blk abs c6s-plaza">${SEO.plaza.map((p) => `<li class="${p.gate ? "is-gate" : ""}"><span class="mono">${p.when}</span><b>${p.what}</b></li>`).join("")}</ol>
     <p class="blk abs small c6s-plazanote">${SEO.plazaNote}</p>`,
   steps: [
-    { name: "ENTER", thread: { p: fracAtX(base, 120), duration: 1 }, build: (tl) => enterHeader(tl) },
     {
-      name: "BUSQUEDA",
-      thread: { p: fracAtX(base, N.landing[0]), duration: 1.4 },
+      name: "DIAGRAMA",
+      thread: { p: fracAtX(base, 1800), duration: 2.6, ease: "power1.inOut" },
       build(tl) {
-        ["google", "landing"].forEach((k, i) => {
-          tl.from(`.c6s-node--${k}`, { scale: 0, duration: 0.5, ease: "back.out(2)" }, 0.3 + i * 0.6);
-          rise(tl, `.c6s-label--${k}`, 0.4 + i * 0.6, { y: 12 });
+        enterHeader(tl);
+        ["google", "landing", "steam"].forEach((k, i) => {
+          tl.from(`.c6s-node--${k}`, { scale: 0, duration: 0.5, ease: "back.out(2)" }, 0.5 + i * 0.5);
+          rise(tl, `.c6s-label--${k}`, 0.6 + i * 0.5, { y: 12 });
         });
-        rise(tl, ".c6s-panel", 1.1);
-      },
-    },
-    {
-      name: "STEAM",
-      thread: { p: fracAtX(base, N.steam[0]) },
-      build(tl) {
-        tl.from(".c6s-node--steam", { scale: 0, duration: 0.7, ease: "back.out(2)" }, 0.6);
-        rise(tl, ".c6s-label--steam", 0.7, { y: 12 });
-      },
-    },
-    {
-      name: "CANALES",
-      thread: { p: fracAtX(base, 1800) },
-      build(tl) {
         SAT.forEach((k, i) => {
-          const at = 0.2 + i * 0.25;
+          const at = 1.6 + i * 0.2;
           stroke(tl, `.c6s-link--${k}`, at, { duration: 0.6 });
           tl.from(`.c6s-node--${k}`, { scale: 0, duration: 0.45, ease: "back.out(2)" }, at + 0.35);
           rise(tl, `.c6s-label--${k}`, at + 0.4, { y: 10 });
         });
+        rise(tl, ".c6s-panel", 1.2);
       },
     },
     {
@@ -88,17 +74,15 @@ export default {
     },
   ],
   // Cada nodo del diagrama abre su detalle: keywords, elementos de la landing y de la página de Steam.
-  mount(el, api) {
+  mount(el) {
     const panel = el.querySelector(".c6s-panel");
     const show = (k) => {
       el.querySelectorAll("[data-node]").forEach((b) => b.classList.toggle("is-on", b.dataset.node === k));
       panel.innerHTML = panelHTML(k);
     };
-    const byStep = { 1: "google", 2: "steam", 3: "ads" };
-    const off = api.onStep((s) => byStep[s] && show(byStep[s]));
     show("google");
     const onClick = (e) => { const b = e.target.closest("[data-node]"); if (b) { show(b.dataset.node); b.blur(); } };
     el.addEventListener("click", onClick);
-    return () => { off(); el.removeEventListener("click", onClick); };
+    return () => el.removeEventListener("click", onClick);
   },
 };

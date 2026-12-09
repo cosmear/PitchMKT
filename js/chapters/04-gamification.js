@@ -65,15 +65,15 @@ export default {
       <button type="button" class="blk abs c4g-lab is-${d.hat}" data-cd="${d.n}" style="${LAB[d.n](V[d.n])}" tabindex="-1"><span class="mono">CD${d.n}</span><b>${d.name}</b></button>`).join("")}
     <article class="blk abs c4g-panel" aria-live="polite"></article>`,
   steps: [
-    { name: "ENTER", thread: { p: fracAtX(base, 300), duration: 1 }, build: (tl) => enterHeader(tl) },
     {
       name: "BARTLE",
-      thread: { p: fracAtX(base, 1800) },
+      thread: { p: fracAtX(base, 1800), duration: 1.6 },
       build(tl) {
-        tl.from(".c4g-axis", { scaleX: 0, scaleY: 0, transformOrigin: "50% 50%", duration: 0.7, ease: "power3.out" }, 0)
-          .from(".c4g-q", { ...OUT, duration: 0.5, stagger: 0.12 }, 0.4)
-          .from([".c4g-ax", ".c4g-qn"], { ...OUT, duration: 0.4, stagger: 0.05 }, 0.6);
-        rise(tl, [".c4g-profile", ".c4g-out"], 0.9, { stagger: 0.2 });
+        enterHeader(tl);
+        tl.from(".c4g-axis", { scaleX: 0, scaleY: 0, transformOrigin: "50% 50%", duration: 0.7, ease: "power3.out" }, 0.5)
+          .from(".c4g-q", { ...OUT, duration: 0.5, stagger: 0.12 }, 0.9)
+          .from([".c4g-ax", ".c4g-qn"], { ...OUT, duration: 0.4, stagger: 0.05 }, 1.1);
+        rise(tl, [".c4g-profile", ".c4g-out"], 1.4, { stagger: 0.2 });
       },
     },
     {
